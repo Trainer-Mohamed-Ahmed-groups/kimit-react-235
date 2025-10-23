@@ -1,39 +1,33 @@
 import './App.css';
-import Bio from './components/Example';
-import FirstComponent from './components/FirstComponent';
-
+import Conditional from './components/Conditional';
+import Gallery from './components/Gallery';
+import People from './components/People';
+import About from './views/About';
+import Contact from './views/Contact';
+import Profile from './views/Profile';
 function App() {
 
-  var courseName = "React course";
-  function sayHello() {
-    console.log("Hello");
-  }
+  const courseName = "React course";
+  const courseAcademy = "Kimit"
 
-
+  const personOne = { name: "Maria Skłodowska-Curie", img: "szV5sdG", profession: "physicist and chemist", numOfAwards: 4, awards: "Nobel Prize in Physics, Nobel Prize in Chemistry, Davy Medal, Matteucci Medal", discoverd: "polonium (chemical element)" }
+  const personTwo = { name: "Katsuko Saruhashi", img: "YfeOqp2", profession: "geochemist", numOfAwards: 2, awards: "Miyake Prize for geochemistry, Tanaka Prize", discoverd: "a method for measuring carbon dioxide in seawater" }
   return (
     <div>
-      This is division
-      <FirstComponent />
-      <Profile />
-      {courseName}
-      {
-        // Ternary if condition
-        courseName === "React course" ? 'OK' : 'No'
-      }
+      <About course={courseName} academy={courseAcademy} />
       <hr />
-      <button onClick={sayHello}>Click me</button>
-      <Bio />
+      <Profile />
+      <hr />
+      <Contact />
+      <hr />
+      <Gallery personData={personOne} />
+      <Gallery personData={personTwo} />
+      <hr />
+      <Conditional />
+      <hr />
+      <People />
     </div>
   )
 }
 
 export default App;
-
-function Profile() {
-  return (
-    <img
-      src="https://i.imgur.com/MK3eW3As.jpg"
-      alt="Katherine Johnson"
-    />
-  );
-}
